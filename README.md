@@ -130,7 +130,8 @@ JWT signature verification is supported by providing keys from the following sou
 - Local public keys
 
 JWT signature verification supports the following asymmetric algorithms defined in
-[rfc7518.html#section-3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1):
+[rfc7518.html#section-3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1)
+and [rfc9964](https://www.rfc-editor.org/rfc/rfc9964.html):
  
 | Identifier | Signing Algorithm                              |
 | ---------- | :--------------------------------------------- |
@@ -144,6 +145,12 @@ JWT signature verification supports the following asymmetric algorithms defined 
 | PS384      | RSASSA-PSS using SHA-384 and MGF1 with SHA-384 |
 | PS512      | RSASSA-PSS using SHA-512 and MGF1 with SHA-512 |
 | EdDSA      | Ed25519 using SHA-512                          |
+| ML-DSA-44  | ML-DSA using the ML-DSA-44 parameter set       |
+| ML-DSA-65  | ML-DSA using the ML-DSA-65 parameter set       |
+| ML-DSA-87  | ML-DSA using the ML-DSA-87 parameter set       |
+
+The ML-DSA (FIPS 204) algorithms are defined in [rfc9964](https://www.rfc-editor.org/rfc/rfc9964.html)
+and are supported only when built with Go 1.27 or later.
 
 <hr>
 

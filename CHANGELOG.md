@@ -6,6 +6,13 @@ Canonical reference for changes, improvements, and bugfixes for cap.
 
 * fix (jwt): distinguish explicit Unix-epoch time claims (value `0`) from missing claims during validation
 * saml: fix InResponseTo request-correlation bypass ([PR #192](https://github.com/hashicorp/cap/pull/192))
+* feat (jwt, oidc): support ML-DSA-44, ML-DSA-65 and ML-DSA-87 (RFC 9964) JWS signatures when built with Go 1.27 or later
+* deps: bump github.com/go-jose/go-jose/v4 to v4.1.9 and github.com/coreos/go-oidc/v3 to v3.22.0
+  * go-oidc checks the ID token signature before the claims: a token with a bad signature and an invalid claim (for example, expired) now returns `ErrInvalidSignature`, not the claim error
+  * go-oidc ignores JWKS keys with an unsupported `alg`, `kty` or curve. Before, a key that go-jose could not parse (for example, an ML-DSA key) made the whole key set fail with `ErrInvalidJWKs`
+  * `oidc.NewProvider` wraps the go-oidc `*IssuerMismatchError`, which has new error text, when the discovered issuer does not match
+  * `golang.org/x/oauth2` is bumped to v0.36.0
+  * go-jose v4.1.9 no longer exports `jose.ErrUnsupportedEllipticCurve`, and returns `jose.ErrUnsupportedKeyType` for unsupported curves
 
 ## 0.13.0
 
