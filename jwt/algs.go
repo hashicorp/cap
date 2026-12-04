@@ -26,6 +26,14 @@ const (
 	PS384 Alg = "PS384" // RSASSA-PSS using SHA384 and MGF1-SHA384
 	PS512 Alg = "PS512" // RSASSA-PSS using SHA512 and MGF1-SHA512
 	EdDSA Alg = "EdDSA" // Ed25519 using SHA-512
+
+	// JOSE ML-DSA (FIPS 204) signing algorithm values as defined by RFC 9964.
+	// They are supported only when built with Go 1.27 or later.
+	//
+	// See: https://www.rfc-editor.org/rfc/rfc9964.html
+	MLDSA44 Alg = "ML-DSA-44" // ML-DSA using the ML-DSA-44 parameter set
+	MLDSA65 Alg = "ML-DSA-65" // ML-DSA using the ML-DSA-65 parameter set
+	MLDSA87 Alg = "ML-DSA-87" // ML-DSA using the ML-DSA-87 parameter set
 )
 
 var supportedAlgorithms = map[Alg]bool{

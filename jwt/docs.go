@@ -30,5 +30,12 @@ https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1:
   - PS384: RSASSA-PSS using SHA-384 and MGF1 with SHA-384
   - PS512: RSASSA-PSS using SHA-512 and MGF1 with SHA-512
   - EdDSA: Ed25519 using SHA-512
+
+When built with Go 1.27 or later, JWT signature verification also supports the following
+ML-DSA (FIPS 204) algorithms as defined in https://www.rfc-editor.org/rfc/rfc9964.html:
+
+  - ML-DSA-44: ML-DSA using the ML-DSA-44 parameter set
+  - ML-DSA-65: ML-DSA using the ML-DSA-65 parameter set
+  - ML-DSA-87: ML-DSA using the ML-DSA-87 parameter set
 */
 package jwt

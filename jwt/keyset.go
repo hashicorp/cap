@@ -174,9 +174,10 @@ func (ks *staticKeySet) VerifySignature(_ context.Context, token string) (map[st
 	return allClaims, nil
 }
 
-// ParsePublicKeyPEM is used to parse RSA and ECDSA public keys from PEMs. The given
-// data must be of PEM-encoded x509 certificate or PKIX public key forms. It returns
-// an *rsa.PublicKey or *ecdsa.PublicKey.
+// ParsePublicKeyPEM is used to parse RSA and ECDSA public keys, and ML-DSA public
+// keys when built with Go 1.27 or later, from PEMs. The given data must be of
+// PEM-encoded x509 certificate or PKIX public key forms. It returns an
+// *rsa.PublicKey, *ecdsa.PublicKey or *mldsa.PublicKey.
 func ParsePublicKeyPEM(data []byte) (crypto.PublicKey, error) {
 	block, _ := pem.Decode(data)
 	if block != nil {
@@ -195,6 +196,9 @@ func ParsePublicKeyPEM(data []byte) (crypto.PublicKey, error) {
 		}
 		if ecPublicKey, ok := rawKey.(*ecdsa.PublicKey); ok {
 			return ecPublicKey, nil
+		}
+		if isMLDSAPublicKey(rawKey) {
+			return rawKey, nil
 		}
 	}
 
