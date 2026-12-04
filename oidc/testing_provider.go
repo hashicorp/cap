@@ -1100,6 +1100,8 @@ func (p *TestProvider) testHash(data string) string {
 		h = sha512.New()
 	case EdDSA:
 		return "EdDSA-hash"
+	case MLDSA44, MLDSA65, MLDSA87:
+		return "ML-DSA-hash"
 	default:
 		require.FailNowf("", "testHash: unsupported signing algorithm %s", string(p.alg))
 	}

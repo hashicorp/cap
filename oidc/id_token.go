@@ -57,6 +57,10 @@ func (t IDToken) Claims(claims interface{}) error {
 // access_token hash cannot be verified without knowing the key's curve. See:
 // https://bitbucket.org/openid/connect/issues/1125
 //
+// Note: the access_token hash also cannot be verified for id_tokens signed
+// with ML-DSA-44, ML-DSA-65 or ML-DSA-87. ML-DSA uses SHAKE256, and neither
+// OpenID Connect Core nor RFC 9964 defines the at_hash computation for ML-DSA.
+//
 // For more info about verifying access_tokens returned during an OIDC flow see:
 // https://openid.net/specs/openid-connect-core-1_0.html#CodeIDToken
 func (t IDToken) VerifyAccessToken(accessToken AccessToken) (bool, error) {
@@ -80,6 +84,11 @@ func (t IDToken) VerifyAccessToken(accessToken AccessToken) (bool, error) {
 // Note: while we support signing id_tokens with EdDSA, unfortunately the
 // authorization code hash cannot be verified without knowing the key's curve.
 // See: https://bitbucket.org/openid/connect/issues/1125
+//
+// Note: the authorization code hash also cannot be verified for id_tokens
+// signed with ML-DSA-44, ML-DSA-65 or ML-DSA-87. ML-DSA uses SHAKE256, and
+// neither OpenID Connect Core nor RFC 9964 defines the c_hash computation for
+// ML-DSA.
 //
 // For more info about authorization code verification using the id_token's
 // c_hash claim see:
@@ -129,7 +138,7 @@ func (t IDToken) verifyHashClaim(claimName string, token string) (bool, error) {
 		h = sha512.New384()
 	case RS512, ES512, PS512:
 		h = sha512.New()
-	case EdDSA:
+	case EdDSA, MLDSA44, MLDSA65, MLDSA87:
 		return false, nil
 	default:
 		return false, fmt.Errorf("%s: unsupported signing algorithm %s: %w", op, sigAlgorithm, ErrUnsupportedAlg)
