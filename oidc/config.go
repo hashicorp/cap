@@ -67,7 +67,7 @@ type Config struct {
 
 	// SupportedSigningAlgs is a list of supported signing algorithms. List of
 	// currently supported algs: RS256, RS384, RS512, ES256, ES384, ES512,
-	// PS256, PS384, PS512
+	// PS256, PS384, PS512, EdDSA, ML-DSA-44, ML-DSA-65, ML-DSA-87.
 	//
 	// The list can be used to limit the supported algorithms when verifying
 	// id_token signatures, an id_token's at_hash claim against an
@@ -249,7 +249,7 @@ func hashUpdateOrdered(h hash.Hash64, a, b uint64) (uint64, error) {
 // the issuer is not empty, but it doesn't verify the Issuer is discoverable via
 // an http request.  SupportedSigningAlgs are validated against the list of
 // currently supported algs: RS256, RS384, RS512, ES256, ES384, ES512, PS256,
-// PS384, PS512
+// PS384, PS512, EdDSA, ML-DSA-44, ML-DSA-65, ML-DSA-87.
 func (c *Config) Validate() error {
 	const op = "Config.Validate"
 

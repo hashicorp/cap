@@ -7,6 +7,7 @@
 package clientassertion
 
 import (
+	"crypto"
 	"crypto/rsa"
 	"errors"
 	"fmt"
@@ -146,9 +147,8 @@ type JWT struct {
 
 	// for signer
 	alg jose.SignatureAlgorithm
-	// key may be any type that jose.SigningKey accepts for its Key,
-	// but today we only support RSA keys.
-	key *rsa.PrivateKey
+	// key is an RSA or ML-DSA private key.
+	key crypto.Signer
 	// secret may be used instead of key
 	secret string
 

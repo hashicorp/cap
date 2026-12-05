@@ -18,7 +18,8 @@ JWT signature verification is supported by providing keys from the following sou
   - Local public keys
 
 JWT signature verification supports the following asymmetric algorithms as defined in
-https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1:
+https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1 and
+https://www.rfc-editor.org/rfc/rfc9964.html:
 
   - RS256: RSASSA-PKCS1-v1_5 using SHA-256
   - RS384: RSASSA-PKCS1-v1_5 using SHA-384
@@ -30,5 +31,8 @@ https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1:
   - PS384: RSASSA-PSS using SHA-384 and MGF1 with SHA-384
   - PS512: RSASSA-PSS using SHA-512 and MGF1 with SHA-512
   - EdDSA: Ed25519 using SHA-512
+  - ML-DSA-44: ML-DSA-44 (FIPS 204, RFC 9964)
+  - ML-DSA-65: ML-DSA-65 (FIPS 204, RFC 9964)
+  - ML-DSA-87: ML-DSA-87 (FIPS 204, RFC 9964)
 */
 package jwt

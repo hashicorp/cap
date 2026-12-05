@@ -7,6 +7,7 @@ import (
 	"context"
 	"crypto"
 	"crypto/ecdsa"
+	"crypto/mldsa"
 	"crypto/rsa"
 	"crypto/tls"
 	"crypto/x509"
@@ -174,9 +175,9 @@ func (ks *staticKeySet) VerifySignature(_ context.Context, token string) (map[st
 	return allClaims, nil
 }
 
-// ParsePublicKeyPEM is used to parse RSA and ECDSA public keys from PEMs. The given
-// data must be of PEM-encoded x509 certificate or PKIX public key forms. It returns
-// an *rsa.PublicKey or *ecdsa.PublicKey.
+// ParsePublicKeyPEM parses RSA, ECDSA, and ML-DSA public keys from PEMs. The given
+// data must be a PEM-encoded X.509 certificate or PKIX public key. It returns an
+// *rsa.PublicKey, *ecdsa.PublicKey, or *mldsa.PublicKey.
 func ParsePublicKeyPEM(data []byte) (crypto.PublicKey, error) {
 	block, _ := pem.Decode(data)
 	if block != nil {
@@ -196,9 +197,12 @@ func ParsePublicKeyPEM(data []byte) (crypto.PublicKey, error) {
 		if ecPublicKey, ok := rawKey.(*ecdsa.PublicKey); ok {
 			return ecPublicKey, nil
 		}
+		if publicKey, ok := rawKey.(*mldsa.PublicKey); ok {
+			return publicKey, nil
+		}
 	}
 
-	return nil, errors.New("data does not contain any valid RSA or ECDSA public keys")
+	return nil, errors.New("data does not contain any valid RSA, ECDSA, or ML-DSA public keys")
 }
 
 // createCAContext returns a context with a custom TLS client that's configured with the root

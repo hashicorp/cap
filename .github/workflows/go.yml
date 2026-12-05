@@ -13,8 +13,8 @@ jobs:
       fail-fast: true
       matrix:
         go:
+          - '1.27.x'
           - stable
-          - oldstable
         platform:
           - ubuntu-latest # can not run in windows OS
     runs-on: ${{ matrix.platform }}

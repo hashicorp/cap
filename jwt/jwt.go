@@ -95,7 +95,8 @@ type Expected struct {
 	// parameter values to match against. The JWS header parameter will be considered
 	// valid if it matches any of the expected signing algorithms. The following
 	// algorithms are supported: RS256, RS384, RS512, ES256, ES384, ES512, PS256,
-	// PS384, PS512, EdDSA. If empty, defaults to RS256.
+	// PS384, PS512, EdDSA, ML-DSA-44, ML-DSA-65, ML-DSA-87.
+	// If empty, defaults to RS256.
 	SigningAlgorithms []Alg
 
 	// NotBeforeLeeway provides the option to set an amount of leeway to use when

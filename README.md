@@ -3,6 +3,8 @@
 `cap` (collection of authentication packages) provides a collection of related
 packages which enable support for OIDC, JWT Verification and Distributed Claims.
 
+The root module, including the JWT and OIDC packages, requires Go 1.27 or later.
+
 **Please note**: We take security and our users' trust very seriously. If you 
 believe you have found a security issue, please [responsibly
 disclose](https://www.hashicorp.com/security#vulnerability-reporting) by
@@ -29,6 +31,22 @@ for guidance.
 The package also provides callbacks (in the form of http.HandlerFunc) for
 handling OIDC provider responses to authorization code flow (with optional PKCE)
 and implicit flow authentication attempts.
+
+ML-DSA ID tokens are supported with `oidc.MLDSA44`, `oidc.MLDSA65`, and
+`oidc.MLDSA87` in `Config.SupportedSigningAlgs`. The provider must publish the
+corresponding `AKP` public keys in its JWKS.
+
+For ML-DSA `at_hash` and `c_hash` claims, CAP uses SHAKE256 with 64 output bytes
+and retains the leftmost 32 bytes, following the
+[OpenID Connect Token Hash Algorithm Implementer's Guide 1.0, draft 00](https://openid.net/specs/openid-connect-token-hash-algorithms-1_0-00.html#section-2).
+This guidance is separate from OIDC Core and RFC 9964. go-oidc v3.22.0 verifies
+ML-DSA signatures but does not support ML-DSA access-token hash verification;
+CAP performs these hash checks in its own ID-token methods.
+
+For ML-DSA `private_key_jwt` client authentication, use
+`clientassertion.NewJWTWithMLDSAKey` and pass the result to
+`oidc.WithClientAssertionJWT`. The authorization server must support the chosen
+ML-DSA algorithm for client assertions.
 <hr>
 
 Example of a provider using an authorization code flow:
@@ -130,7 +148,8 @@ JWT signature verification is supported by providing keys from the following sou
 - Local public keys
 
 JWT signature verification supports the following asymmetric algorithms defined in
-[rfc7518.html#section-3.1](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1):
+[RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html#section-3.1) and
+[RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html):
  
 | Identifier | Signing Algorithm                              |
 | ---------- | :--------------------------------------------- |
@@ -144,6 +163,14 @@ JWT signature verification supports the following asymmetric algorithms defined 
 | PS384      | RSASSA-PSS using SHA-384 and MGF1 with SHA-384 |
 | PS512      | RSASSA-PSS using SHA-512 and MGF1 with SHA-512 |
 | EdDSA      | Ed25519 using SHA-512                          |
+| ML-DSA-44  | ML-DSA-44 (FIPS 204, RFC 9964)                 |
+| ML-DSA-65  | ML-DSA-65 (FIPS 204, RFC 9964)                 |
+| ML-DSA-87  | ML-DSA-87 (FIPS 204, RFC 9964)                 |
+
+Use `jwt.MLDSA44`, `jwt.MLDSA65`, or `jwt.MLDSA87` in
+`Expected.SigningAlgorithms` to allow these algorithms. Omitting that setting
+continues to default to RS256. `jwt.ParsePublicKeyPEM` accepts ML-DSA public keys
+from PKIX public-key PEMs and X.509 certificates.
 
 <hr>
 
